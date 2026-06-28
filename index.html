@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Tracking Products</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="theme-home">
+
+    <div class="icon-bar-centered">
+        <a href="index.html">
+            <img src="images/home.png" alt="Home">
+        </a>
+
+        <a href="sources.html">
+            <img src="images/data.png" alt="Data Sheet">
+        </a>
+
+        <a href="request.html">
+            <img src="images/form.png" alt="Form">
+        </a>
+    </div>
+
+    <h1>Company Tracking Products</h1>
+
+    <p>Welcome to the company tracking products homepage.</p>
+    <p>This is a personal project of mine, where I am trying to learn more about web development and database management.</p>
+    <p>The project is still in development, and I am open to any suggestions or feedback.</p>
+
+    <h2>Companies by industry</h2>
+    <p>Here you can find a list of companies by industry.</p>
+    <div class="chart-grid">
+        <div class="chart-container">
+            <canvas id="industryChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="growthChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <canvas id="foundedYearChart"></canvas>
+        </div>
+    </div>
+<script src="js/chart.js"></script>
+</body>
+</html>

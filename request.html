@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-form">
+    <div class="icon-bar-centered">
+        <a href="index.html">
+            <img src="images/home.png" alt="Home">
+        </a>
+
+        <a href="sources.html">
+            <img src="images/data.png" alt="Data Sheet">
+        </a>
+
+        <a href="request.html">
+            <img src="images/form.png" alt="Form">
+        </a>
+    </div>
+
+    <h1>Contact Form</h1>
+    <p>Feel free to send a message anytime. <em>*Responses may take up to 24 hours</em></p>
+
+    <div class="contact-container">
+        <form id="contactForm" class="contact-form"
+            action="https://formspree.io/f/mlgakdpa"
+            method="POST"
+        >
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input
+                        type="text"
+                        id="first-name"
+                        name="first-name"
+                        placeholder="James"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="last-name">Last Name</label>
+                    <input
+                        type="text"
+                        id="last-name"
+                        name="last-name"
+                        placeholder="Smith"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@gmail.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="request/suggestion"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write your message here..."
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const res = await fetch('https://formspree.io/f/mlgakdpa', {
+                method: 'POST',
+                body: new FormData(this),
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (res.ok) {
+                this.reset();
+                alert('Message sent! I will get back to you within 24 hours.');
+            } else {
+                alert('Something went wrong. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>
